@@ -1,0 +1,13 @@
+MEU FINANCEIRO - versao instalavel (PWA)
+
+1) Coloque ESTA PASTA inteira em um endereco https gratuito, por exemplo:
+   - Netlify Drop (arrastar a pasta para a pagina), ou
+   - GitHub Pages / Cloudflare Pages (enviar os arquivos).
+   Os arquivos precisam ficar juntos: index.html, manifest.webmanifest, sw.js e os 3 icones.
+2) No celular Android, abra o endereco no Chrome.
+3) Menu do Chrome (3 pontinhos) > "Instalar app" (ou "Adicionar a tela inicial").
+   O icone aparece na tela inicial. Segure o icone para ver "Nova saida" e "Nova entrada".
+4) Os dados ficam so no celular. Para trazer os dados da versao antiga: la, "Exportar backup";
+   na nova, "Restaurar backup".
+
+Obs.: se o arquivo vier pelo WhatsApp sem ".html" no nome, renomeie para Meu_Financeiro.html.
