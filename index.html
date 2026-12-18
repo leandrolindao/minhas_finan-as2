@@ -85,10 +85,11 @@ details summary{cursor:pointer;font-weight:800;font-size:15px}
 
 <section class="panel">
  <div class="section-title"><div><div class="kicker">ACOMPANHAMENTO</div><h2>Balanço anual</h2></div><input type="number" id="year" style="width:95px;padding:7px" min="2000" max="2100"></div>
+ <div class="summary" id="yearSummary" style="margin-bottom:14px;grid-template-columns:1fr 1fr"></div>
  <canvas id="chart" width="640" height="220"></canvas>
  <h3 style="margin-top:18px">Saldo mensal <span class="muted" style="font-weight:400">(entradas − saídas)</span></h3>
  <canvas id="chart2" width="640" height="260"></canvas>
- <div style="overflow-x:auto"><table><thead><tr><th>Mês</th><th>Entradas</th><th>Saídas</th><th>Saldo</th><th>Acumulado</th></tr></thead><tbody id="annualRows"></tbody></table></div>
+ <div style="overflow-x:auto"><table style="font-size:11.5px"><thead><tr><th>Mês (R$)</th><th>Entradas</th><th>Saídas</th><th>Saldo</th><th>Acumul.</th></tr></thead><tbody id="annualRows"></tbody></table></div>
 </section>
 
 <section class="panel">
@@ -245,7 +246,10 @@ $("prevM").onclick=()=>shift(-1);$("nextM").onclick=()=>shift(1);
 function monthTotals(year){return months.map((name,i)=>{let v=monthView(year+"-"+pad(i+1));return{name,income:v.income,expense:v.expense,diff:r2(v.income-v.expense)}})}
 function renderAnnual(){
  let year=Number($("year").value)||new Date().getFullYear(),arr=monthTotals(year),acc=0;
- $("annualRows").innerHTML=arr.map(x=>{acc+=x.diff;return `<tr><td>${x.name}</td><td class="green">${money(x.income)}</td><td class="red">${money(x.expense)}</td><td>${money(x.diff)}</td><td>${money(acc)}</td></tr>`}).join("");
+ let TE=r2(arr.reduce((s,x)=>s+x.income,0)),TS=r2(arr.reduce((s,x)=>s+x.expense,0)),TD=r2(TE-TS);
+ $("yearSummary").innerHTML=`<div class="metric"><span>Total de entradas</span><strong class="green">${money(TE)}</strong></div><div class="metric"><span>Total de saídas</span><strong class="red">${money(TS)}</strong></div>`;
+ $("annualRows").innerHTML=arr.map(x=>{acc=r2(acc+x.diff);return `<tr><td>${x.name}</td><td class="green">${num(x.income)}</td><td class="red">${num(x.expense)}</td><td class="${x.diff<0?"red":""}">${num(x.diff)}</td><td>${num(acc)}</td></tr>`}).join("")+
+  `<tr style="font-weight:800;background:#f4f8f5"><td>TOTAL</td><td class="green">${num(TE)}</td><td class="red">${num(TS)}</td><td></td><td></td></tr>`;
  drawChart(arr);drawBalance(arr)}
 function drawChart(arr){
  let c=$("chart"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
